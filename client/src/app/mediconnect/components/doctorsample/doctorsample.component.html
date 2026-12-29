@@ -1,0 +1,25 @@
+<div class="doctor-container">
+
+  <h2>Doctor Details</h2>
+
+  <p>Doctor ID: {{ doctor.doctorId }}</p>
+
+  <p>Full Name: {{ doctor.fullName | uppercase }}</p>
+
+  <p>Specialty: {{ doctor.specialty | titlecase }}</p>
+
+  <p>Contact Number: {{ doctor.contactNumber }}</p>
+
+  <p>Email: {{ doctor.email | lowercase }}</p>
+
+  <p>Years of Experience: {{ doctor.yearsOfExperience }} years</p>
+
+  <p>Route Doctor ID: {{ doctorId }}</p>
+
+  <button
+    type="button"
+    (click)="logDoctorAttributes()">
+    Log Doctor Attributes
+  </button>
+
+</div>

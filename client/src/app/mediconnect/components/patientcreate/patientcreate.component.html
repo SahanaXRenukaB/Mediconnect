@@ -1,0 +1,115 @@
+<div class="container mt-4">
+
+  <h2>Create Patient</h2>
+
+  <form (ngSubmit)="onSubmit()">
+
+    <div class="mb-3">
+
+      <label for="patientId">Patient ID</label>
+
+      <input
+        type="number"
+        id="patientId"
+        name="patientId"
+        class="form-control"
+        [(ngModel)]="patient.patientId"
+        required>
+
+    </div>
+
+    <div class="mb-3">
+
+      <label for="fullName">Full Name</label>
+
+      <input
+        type="text"
+        id="fullName"
+        name="fullName"
+        class="form-control"
+        [(ngModel)]="patient.fullName"
+        required>
+
+    </div>
+
+    <div class="mb-3">
+
+      <label for="dateOfBirth">Date of Birth</label>
+
+      <input
+        type="date"
+        id="dateOfBirth"
+        name="dateOfBirth"
+        class="form-control"
+        [ngModel]="patient.dateOfBirth | date:'yyyy-MM-dd'"
+        (ngModelChange)="patient.dateOfBirth = $event"
+        required>
+
+    </div>
+
+    <div class="mb-3">
+
+      <label for="contactNumber">Contact Number</label>
+
+      <input
+        type="text"
+        id="contactNumber"
+        name="contactNumber"
+        class="form-control"
+        [(ngModel)]="patient.contactNumber"
+        required>
+
+    </div>
+
+    <div class="mb-3">
+
+      <label for="email">Email</label>
+
+      <input
+        type="email"
+        id="email"
+        name="email"
+        class="form-control"
+        [(ngModel)]="patient.email"
+        required>
+
+    </div>
+
+    <div class="mb-3">
+
+      <label for="address">Address</label>
+
+      <input
+        type="text"
+        id="address"
+        name="address"
+        class="form-control"
+        [(ngModel)]="patient.address"
+        required>
+
+    </div>
+
+    <button
+      type="submit"
+      class="btn btn-success">
+      Submit
+    </button>
+
+    <button
+      type="button"
+      class="btn btn-secondary ms-2"
+      (click)="resetForm()">
+      Reset
+    </button>
+
+  </form>
+
+  <p class="text-success mt-3" *ngIf="successMessage">
+    {{ successMessage }}
+  </p>
+
+  <p class="text-danger mt-3" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </p>
+
+</div>
